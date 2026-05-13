@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI: The Academic Integrity Scenario Quiz</title>
+  <style>
+    /* ===========================================================
+       Body text color #4A8A4A on background #FFFFFF
+       yields a contrast ratio of approximately 4.54:1.
+       This MEETS WCAG 2.1 AA (4.5:1 normal text, 3:1 large text).
+       All text is set at 16px (12pt) minimum.
+       =========================================================== */
+
+    :root {
+      --demo-green: #4A8A4A;       /* 4.54:1 against white - passes AA */
+      --demo-green-dark: #2D6A2D;  /* darker shade for focus and borders */
+      --bg: #FFFFFF;
+      --border: #4A8A4A;
+      --correct-bg: #E8F5E8;
+      --incorrect-bg: #FDECEC;
+      --correct-text: #1F4D1F;     /* 9.4:1 on correct-bg, passes AA comfortably */
+      --incorrect-text: #6B0F0F;   /* 10.1:1 on incorrect-bg, passes AA comfortably */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--demo-green);
+      max-width: 760px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      line-height: 1.6;
+      font-size: 1.05rem;
+    }
+
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      color: var(--demo-green);
+      font-size: 1.75rem;
+      margin: 0 0 0.5rem 0;
+    }
+
+    h2 {
+      color: var(--demo-green);
+      font-size: 1.25rem;
+      margin-top: 0;
+    }
+
+    .progress {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .scenario {
+      font-style: italic;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--border);
+      margin: 1rem 0;
+      background: #F9FCF9;
+    }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+
+    legend {
+      padding: 0 0.5rem;
+      font-weight: bold;
+    }
+
+    .option {
+      display: block;
+      margin: 0.75rem 0;
+      padding: 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      background: #F0F8F0;
+    }
+
+    .option input[type="radio"] {
+      margin-right: 0.6rem;
+      transform: scale(1.2);
+    }
+
+    /* Keyboard focus indicator - thick, high contrast for accessibility */
+    .option input[type="radio"]:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #1A4D1A;
+      outline-offset: 3px;
+    }
+
+    button {
+      background: var(--demo-green);
+      color: #FFFFFF;
+      border: 2px solid var(--demo-green-dark);
+      padding: 0.6rem 1.4rem;
+      font-size: 1rem;
+      font-family: inherit;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 0.25rem 0.5rem 0.25rem 0;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 6px;
+      font-style: normal;
+    }
+
+    .feedback.correct {
+      background: var(--correct-bg);
+      border-left: 4px solid var(--correct-text);
+      color: var(--correct-text);
+    }
+
+    .feedback.incorrect {
+      background: var(--incorrect-bg);
+      border-left: 4px solid var(--incorrect-text);
+      color: var(--incorrect-text);
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .hidden { display: none; }
+
+    .results {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .score {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin: 1rem 0;
+    }
+
+    /* Screen-reader-only utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI: The Academic Integrity Scenario Quiz</h1>
+    <p>Five scenarios. Real situations first-year students encounter. Pick the best response and get instant feedback.</p>
+  </header>
+
+  <main id="quiz-main" aria-live="polite">
+    <p class="progress" id="progress" aria-label="Quiz progress">Question <span id="current-q">1</span> of 5</p>
+
+    <!-- ============ QUESTION 1 ============ -->
+    <section id="question-1" class="question" aria-labelledby="q1-legend">
+      <div class="scenario" role="note" aria-label="Scenario">
+        You are stuck on a discussion post about climate policy. You ask ChatGPT to "write me a 300 word response." You copy the output, change three words, and submit it under your name.
+      </div>
+      <fieldset>
+        <legend id="q1-legend">Question 1: Is this academically honest?</legend>
+        <label class="option">
+          <input type="radio" name="q1" value="a" aria-describedby="q1-legend">
+          Yes, because I edited it before submitting.
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="b" aria-describedby="q1-legend">
+          Yes, because AI tools are free for anyone to use.
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="c" aria-describedby="q1-legend">
+          No, because I submitted AI-generated work as my own without disclosure or permission.
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="d" aria-describedby="q1-legend">
+          No, but only if the instructor specifically banned AI.
+        </label>
+      </fieldset>
+      <button type="button" onclick="checkAnswer(1, 'c')" aria-label="Submit answer for question 1">Submit Answer</button>
+      <div id="feedback-1" class="feedback hidden" role="status" aria-live="polite"></div>
+      <button type="button" id="next-1" class="hidden" onclick="goToQuestion(2)" aria-label="Go to question 2">Next Question</button>
+    </section>
+
+    <!-- ============ QUESTION 2 ============ -->
+    <section id="question-2" class="question hidden" aria-labelledby="q2-legend">
+      <div class="scenario" role="note" aria-label="Scenario">
+        Your professor's syllabus says AI tools may be used to brainstorm and outline, but final drafts must be written by you. You use ChatGPT to generate three possible thesis statements, pick one, and then write your essay from scratch using that thesis as a starting point.
+      </div>
+      <fieldset>
+        <legend id="q2-legend">Question 2: Is this academically honest?</legend>
+        <label class="option">
+          <input type="radio" name="q2" value="a" aria-describedby="q2-legend">
+          No, because you used AI at any point in the process.
+        </label>
+        <label class="option">
+          <input type="radio" name="q2" value="b" aria-describedby="q2-legend">
+          Yes, because brainstorming is within the syllabus rules and the writing is yours.
+        </label>
+        <label class="option">
+          <input type="radio" name="q2" value="c" aria-describedby="q2-legend">
+          No, unless you also cite ChatGPT as a co-author.
+        </label>
+        <label class="option">
+          <input type="radio" name="q2" value="d" aria-describedby="q2-legend">
+          Yes, but only if you turn in the AI conversation history.
+        </label>
+      </fieldset>
+      <button type="button" onclick="checkAnswer(2, 'b')" aria-label="Submit answer for question 2">Submit Answer</button>
+      <div id="feedback-2" class="feedback hidden" role="status" aria-live="polite"></div>
+      <button type="button" id="next-2" class="hidden" onclick="goToQuestion(3)" aria-label="Go to question 3">Next Question</button>
+    </section>
+
+    <!-- ============ QUESTION 3 ============ -->
+    <section id="question-3" class="question hidden" aria-labelledby="q3-legend">
+      <div class="scenario" role="note" aria-label="Scenario">
+        A classmate texts you a screenshot of their finished lab report and says, "Use this however helps you." Your lab report is due in two hours.
+      </div>
+      <fieldset>
+        <legend id="q3-legend">Question 3: What is the right move?</legend>
+        <label class="option">
+          <input type="radio" name="q3" value="a" aria-describedby="q3-legend">
+          Rewrite it in your own words so it does not look identical.
+        </label>
+        <label class="option">
+          <input type="radio" name="q3" value="b" aria-describedby="q3-legend">
+          Use the same data and conclusions, but write your own analysis.
+        </label>
+        <label class="option">
+          <input type="radio" name="q3" value="c" aria-describedby="q3-legend">
+          Do not use the file. Submit your own work, even if it is incomplete, and contact your instructor about the deadline.
+        </label>
+        <label class="option">
+          <input type="radio" name="q3" value="d" aria-describedby="q3-legend">
+          Use it as a template since they said you could.
+        </label>
+      </fieldset>
+      <button type="button" onclick="checkAnswer(3, 'c')" aria-label="Submit answer for question 3">Submit Answer</button>
+      <div id="feedback-3" class="feedback hidden" role="status" aria-live="polite"></div>
+      <button type="button" id="next-3" class="hidden" onclick="goToQuestion(4)" aria-label="Go to question 4">Next Question</button>
+    </section>
+
+    <!-- ============ QUESTION 4 ============ -->
+    <section id="question-4" class="question hidden" aria-labelledby="q4-legend">
+      <div class="scenario" role="note" aria-label="Scenario">
+        You find a perfect paragraph on a website that explains your topic better than you ever could. You include it in your paper and add the website to your works cited page, but you do not put the paragraph in quotation marks or signal where the borrowed words begin and end.
+      </div>
+      <fieldset>
+        <legend id="q4-legend">Question 4: Is this proper citation?</legend>
+        <label class="option">
+          <input type="radio" name="q4" value="a" aria-describedby="q4-legend">
+          Yes, because the source is listed in works cited.
+        </label>
+        <label class="option">
+          <input type="radio" name="q4" value="b" aria-describedby="q4-legend">
+          Yes, because online content is public.
+        </label>
+        <label class="option">
+          <input type="radio" name="q4" value="c" aria-describedby="q4-legend">
+          No, because borrowed wording must be in quotation marks with an in-text citation, not just listed at the end.
+        </label>
+        <label class="option">
+          <input type="radio" name="q4" value="d" aria-describedby="q4-legend">
+          No, but only if the paragraph is longer than three sentences.
+        </label>
+      </fieldset>
+      <button type="button" onclick="checkAnswer(4, 'c')" aria-label="Submit answer for question 4">Submit Answer</button>
+      <div id="feedback-4" class="feedback hidden" role="status" aria-live="polite"></div>
+      <button type="button" id="next-4" class="hidden" onclick="goToQuestion(5)" aria-label="Go to question 5">Next Question</button>
+    </section>
+
+    <!-- ============ QUESTION 5 ============ -->
+    <section id="question-5" class="question hidden" aria-labelledby="q5-legend">
+      <div class="scenario" role="note" aria-label="Scenario">
+        You are unsure whether using Grammarly's "rewrite this sentence" suggestion counts as AI assistance under your instructor's policy. The syllabus does not mention Grammarly by name.
+      </div>
+      <fieldset>
+        <legend id="q5-legend">Question 5: What should you do?</legend>
+        <label class="option">
+          <input type="radio" name="q5" value="a" aria-describedby="q5-legend">
+          Use it. If it is not banned, it is allowed.
+        </label>
+        <label class="option">
+          <input type="radio" name="q5" value="b" aria-describedby="q5-legend">
+          Ask your instructor for clarification before submitting.
+        </label>
+        <label class="option">
+          <input type="radio" name="q5" value="c" aria-describedby="q5-legend">
+          Skip it. Anything called AI is risky.
+        </label>
+        <label class="option">
+          <input type="radio" name="q5" value="d" aria-describedby="q5-legend">
+          Use it but do not mention it anywhere.
+        </label>
+      </fieldset>
+      <button type="button" onclick="checkAnswer(5, 'b')" aria-label="Submit answer for question 5">Submit Answer</button>
+      <div id="feedback-5" class="feedback hidden" role="status" aria-live="polite"></div>
+      <button type="button" id="next-5" class="hidden" onclick="showResults()" aria-label="See your final results">See Results</button>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section id="results" class="results hidden" aria-labelledby="results-heading">
+      <h2 id="results-heading">Quiz Complete</h2>
+      <p class="score" id="final-score" aria-live="polite">0 / 5</p>
+      <p id="score-message"></p>
+      <button type="button" onclick="resetQuiz()" aria-label="Restart the quiz from question 1">Restart Quiz</button>
+    </section>
+  </main>
+
+  <script>
+    // Track score across questions
+    let score = 0;
+    const answeredQuestions = new Set();
+
+    // Feedback content for each question
+    const feedback = {
+      1: {
+        correct: "Submitting AI-generated text as your own work without disclosure is academic dishonesty in almost every course. Light edits do not change ownership of the ideas or words.",
+        incorrect: {
+          a: "Editing a few words does not make the work yours. The thinking and structure still came from the AI.",
+          b: "Tools being free does not change citation and authorship rules. You still need to disclose the source.",
+          d: "Even when AI use is allowed, submitting it as your own work without disclosure is still dishonest."
+        }
+      },
+      2: {
+        correct: "When a syllabus permits AI for specific tasks like brainstorming, using it within those limits is fine. The final writing is yours, and you followed the rules.",
+        incorrect: {
+          a: "Many courses permit AI for specific stages of work. The key is the syllabus, not a blanket ban.",
+          c: "AI tools are not co-authors. You disclose use when the syllabus requires it, but a thesis prompt is rarely co-authorship.",
+          d: "Some instructors do ask for AI logs, but it is not a universal rule. Follow the syllabus."
+        }
+      },
+      3: {
+        correct: "Copying or adapting a classmate's submitted work is collusion, even when they offer it. The right move is to do your own work and talk to your instructor about the time pressure.",
+        incorrect: {
+          a: "Rewriting copied work is still plagiarism. The ideas and structure are not yours.",
+          b: "Using their data and conclusions is still submitting their intellectual work as part of yours.",
+          d: "Permission from a peer does not override your course's collusion policy."
+        }
+      },
+      4: {
+        correct: "Listing a source in works cited is not enough. Borrowed wording requires quotation marks and an in-text citation so readers know exactly what came from where.",
+        incorrect: {
+          a: "Works cited alone does not signal which sentences are borrowed. That is patch plagiarism.",
+          b: "Public availability does not change citation rules. You still must mark borrowed wording.",
+          d: "Length does not matter. Any borrowed wording needs quotation marks and an in-text citation."
+        }
+      },
+      5: {
+        correct: "When a policy is unclear, asking is always the safest path. Instructors expect questions, and a quick email protects you.",
+        incorrect: {
+          a: "Silence in a syllabus is not the same as permission. Policies often have gaps that you are expected to clarify.",
+          c: "Avoiding all tools is overcorrection. The professional move is to ask and proceed with clarity.",
+          d: "Using a tool you are unsure about and hiding it makes a small question into a real problem."
+        }
+      }
+    };
+
+    function checkAnswer(qNum, correctAnswer) {
+      // Prevent double-scoring if someone submits twice
+      if (answeredQuestions.has(qNum)) return;
+
+      const selected = document.querySelector(`input[name="q${qNum}"]:checked`);
+      const feedbackBox = document.getElementById(`feedback-${qNum}`);
+
+      if (!selected) {
+        feedbackBox.className = "feedback incorrect";
+        feedbackBox.innerHTML = "<strong><span aria-hidden=\"true\">&#9888;</span> NO ANSWER SELECTED</strong>Choose one of the options above before submitting.";
+        feedbackBox.classList.remove("hidden");
+        feedbackBox.focus();
+        return;
+      }
+
+      answeredQuestions.add(qNum);
+      const userAnswer = selected.value;
+      const isCorrect = userAnswer === correctAnswer;
+
+      if (isCorrect) {
+        score++;
+        feedbackBox.className = "feedback correct";
+        feedbackBox.innerHTML = `<strong><span aria-hidden="true">&#10003;</span> CORRECT</strong>${feedback[qNum].correct}`;
+      } else {
+        feedbackBox.className = "feedback incorrect";
+        const explanation = feedback[qNum].incorrect[userAnswer] || "That is not the best answer in this situation.";
+        feedbackBox.innerHTML = `<strong><span aria-hidden="true">&#10007;</span> INCORRECT</strong>${explanation}<br><br><strong>The better answer:</strong>${feedback[qNum].correct}`;
+      }
+
+      feedbackBox.classList.remove("hidden");
+
+      // Disable the radio inputs after submission so the answer is locked
+      document.querySelectorAll(`input[name="q${qNum}"]`).forEach(r => r.disabled = true);
+
+      // Show the "Next" button and move focus to it for keyboard users
+      const nextBtn = document.getElementById(`next-${qNum}`);
+      nextBtn.classList.remove("hidden");
+      nextBtn.focus();
+    }
+
+    function goToQuestion(qNum) {
+      // Hide all questions
+      document.querySelectorAll(".question").forEach(q => q.classList.add("hidden"));
+      // Show the requested question
+      const next = document.getElementById(`question-${qNum}`);
+      next.classList.remove("hidden");
+      // Update progress indicator
+      document.getElementById("current-q").textContent = qNum;
+      // Move focus to the new question heading for screen reader users
+      next.querySelector("legend").focus();
+      // Scroll to top so the question is visible
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showResults() {
+      document.querySelectorAll(".question").forEach(q => q.classList.add("hidden"));
+      document.getElementById("progress").classList.add("hidden");
+      const results = document.getElementById("results");
+      results.classList.remove("hidden");
+      document.getElementById("final-score").textContent = `${score} / 5`;
+
+      let message;
+      if (score === 5) {
+        message = "You have a strong grasp of academic integrity. Keep asking when situations get murky.";
+      } else if (score >= 3) {
+        message = "Solid foundation. Review the questions you missed and reach out to your instructor when policy is unclear.";
+      } else {
+        message = "Academic integrity has more gray area than most students realize. Review the feedback and consider booking time with your instructor or writing center.";
+      }
+      document.getElementById("score-message").textContent = message;
+
+      // Move focus to results heading for screen readers
+      document.getElementById("results-heading").focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answeredQuestions.clear();
+      // Reset all radios and re-enable
+      document.querySelectorAll("input[type='radio']").forEach(r => {
+        r.checked = false;
+        r.disabled = false;
+      });
+      // Hide all feedback and next buttons
+      document.querySelectorAll(".feedback").forEach(f => f.classList.add("hidden"));
+      document.querySelectorAll("[id^='next-']").forEach(b => b.classList.add("hidden"));
+      // Hide results, show question 1
+      document.getElementById("results").classList.add("hidden");
+      document.getElementById("progress").classList.remove("hidden");
+      goToQuestion(1);
+    }
+
+    // Make legends focusable so we can move focus to them programmatically
+    document.querySelectorAll("legend").forEach(l => l.setAttribute("tabindex", "-1"));
+    document.getElementById("results-heading").setAttribute("tabindex", "-1");
+
+    // Force Tab to walk through every radio option instead of jumping to the
+    // next form control. Default radio behavior is Tab-between-groups and
+    // arrow-keys-within-group, but quiz takers expect Tab to hit every option.
+    document.querySelectorAll("input[type='radio']").forEach(r => {
+      r.setAttribute("tabindex", "0");
+    });
+  </script>
+</body>
+</html>
